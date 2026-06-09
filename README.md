@@ -37,11 +37,6 @@ Uma SPA em React que consome a [dot-lms-api](../dot-lms-api) e deixa o usuário 
 
 ## Demonstração
 
-![Home](/public/image.png)
-
-![Página de Cadastro](/public/image-1.png)
-
-![Matrículas](/public/image-2.png)
 ---
 
 ## Tecnologias
