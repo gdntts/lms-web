@@ -1,0 +1,351 @@
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Brand Colors ── */
+  --dot-green: #76B900;
+  --dot-green-dark: #5a8c00;
+  --dot-green-deeper: #426800;
+  --dot-green-light: #eaf5c0;
+  --dot-green-50: #f4fadf;
+  --dot-teal: #139ba8;
+  --dot-dark: #202123;
+  --dot-charcoal: #353535;
+
+  /* Semantic */
+  --green-700: #5a8c00;
+  --green-600: #76B900;
+  --green-100: #dff2a0;
+  --green-50: #f4fadf;
+
+  --red-700: #c81e1e;
+  --red-600: #e02424;
+  --red-100: #fde8e8;
+  --red-50: #fdf2f2;
+
+  /* Neutrals */
+  --gray-900: #1a1a1a;
+  --gray-700: #353535;
+  --gray-600: #555555;
+  --gray-500: #777777;
+  --gray-400: #9ca3af;
+  --gray-300: #bcbcbc;
+  --gray-200: #e0e0e0;
+  --gray-100: #f5f5f5;
+  --gray-50: #fafafa;
+  --white: #ffffff;
+
+  /* Topic colors */
+  --topic-inovacao-bg: #f0f4ff;
+  --topic-inovacao-text: #2c4db5;
+  --topic-tecnologia-bg: var(--dot-green-50);
+  --topic-tecnologia-text: var(--dot-green-deeper);
+  --topic-marketing-bg: #fdf2f8;
+  --topic-marketing-text: #9d174d;
+  --topic-empreendedorismo-bg: #fffbeb;
+  --topic-empreendedorismo-text: #92400e;
+  --topic-agro-bg: var(--dot-green-50);
+  --topic-agro-text: var(--dot-green-deeper);
+
+  /* Tokens */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -1px rgba(0, 0, 0, .06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -2px rgba(0, 0, 0, .05);
+
+  --transition: 150ms ease;
+
+  font-family: 'Lato', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--gray-900);
+  background-color: var(--gray-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* 
+   BUTTONS — shared across múltiplos componentes
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  transition: background var(--transition), box-shadow var(--transition), opacity var(--transition);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--dot-green);
+  color: var(--dot-dark);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--dot-green-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--success {
+  background: var(--dot-green);
+  color: var(--dot-dark);
+}
+
+.btn--success:hover:not(:disabled) {
+  background: var(--dot-green-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--gray-700);
+  border: 1.5px solid var(--gray-300);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+.btn--sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* 
+   FORM CONTROLS — compartilhados entre páginas
+ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.label--req::after {
+  content: ' *';
+  color: var(--red-600);
+}
+
+.input {
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  color: var(--gray-900);
+  background: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  width: 100%;
+}
+
+.input::placeholder {
+  color: var(--gray-400);
+}
+
+.input:focus {
+  border-color: var(--dot-green);
+  box-shadow: 0 0 0 3px rgba(118, 185, 0, .2);
+}
+
+.input--search {
+  padding-left: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 18px;
+  background-position: 0.75rem center;
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+.hint--error {
+  color: var(--red-600);
+}
+
+/* 
+   FEEDBACK / ALERTS — compartilhados
+ */
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.feedback>svg {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.125rem;
+}
+
+.feedback--success {
+  background: var(--dot-green-50);
+  color: var(--dot-green-deeper);
+  border: 1px solid var(--dot-green-light);
+}
+
+.feedback--error {
+  background: var(--red-50);
+  color: var(--red-700);
+  border: 1px solid var(--red-100);
+}
+
+.feedback--info {
+  background: var(--dot-green-50);
+  color: var(--dot-green-deeper);
+  border: 1px solid var(--dot-green-light);
+}
+
+/* 
+   STATES — compartilhados
+ */
+.state-msg {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--gray-500);
+  font-size: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.state-msg__icon {
+  font-size: 2.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--gray-200);
+  border-top-color: var(--dot-green);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.spinner--lg {
+  width: 40px;
+  height: 40px;
+  border-width: 3.5px;
+}
+
+/* 
+   PAGE HEADER — compartilhado entre páginas
+ */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.page-header p {
+  margin-top: 0.375rem;
+  color: var(--gray-500);
+  font-size: 0.9375rem;
+}
+
+/* 
+   STATUS BADGES — usados em CourseCard e EnrollmentsPage
+ */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-badge--disponivel {
+  background: var(--dot-green-light);
+  color: var(--dot-green-deeper);
+}
+
+.status-badge--disponivel::before {
+  background: var(--dot-green);
+}
+
+.status-badge--encerrado {
+  background: var(--red-100);
+  color: var(--red-700);
+}
+
+.status-badge--encerrado::before {
+  background: var(--red-600);
+}

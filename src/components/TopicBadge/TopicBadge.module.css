@@ -1,0 +1,34 @@
+.topic-badge {
+  display: inline-block;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.topic-badge--inovacao {
+  background: var(--topic-inovacao-bg);
+  color: var(--topic-inovacao-text);
+}
+
+.topic-badge--tecnologia {
+  background: var(--topic-tecnologia-bg);
+  color: var(--topic-tecnologia-text);
+}
+
+.topic-badge--marketing {
+  background: var(--topic-marketing-bg);
+  color: var(--topic-marketing-text);
+}
+
+.topic-badge--empreendedorismo {
+  background: var(--topic-empreendedorismo-bg);
+  color: var(--topic-empreendedorismo-text);
+}
+
+.topic-badge--agro {
+  background: var(--topic-agro-bg);
+  color: var(--topic-agro-text);
+}

@@ -1,0 +1,21 @@
+name: dot-lms-web
+
+# Front conectado à rede do stack da API (dot-lms-api_default).
+# Suba a API primeiro
+
+services:
+  web:
+    image: ${WEB_IMAGE:-gustavodntts/dot-lms-web:latest}
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    ports:
+      - "8080:8080"
+    networks:
+      - dot-lms-api_default
+    restart: unless-stopped
+
+networks:
+  dot-lms-api_default:
+    external: true
